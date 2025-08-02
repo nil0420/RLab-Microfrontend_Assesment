@@ -1,0 +1,30 @@
+// host-app/tsconfig.node.json
+{
+  "compilerOptions": {
+    "composite": true, // Must be true because tsconfig.json references it
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"], // Or whatever libs you have
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true, // This requires emitDeclarationOnly or noEmit
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "emitDeclarationOnly": true, // <--- ADD THIS LINE (replaces noEmit: false for composite projects)
+    // "noEmit": false, // <--- THIS LINE SHOULD BE REMOVED OR CHANGED TO emitDeclarationOnly
+    "jsx": "react-jsx", // Or "preserve" or "react"
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "vite.config.ts",
+    "src/remotes.d.ts" // Ensure this is here if you put remotes.d.ts at the root or src
+  ]
+}

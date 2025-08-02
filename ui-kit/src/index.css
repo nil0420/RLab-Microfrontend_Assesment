@@ -1,0 +1,413 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Footer Variables */
+  --footer-primary-color: #2a3281;
+  --footer-text-color: #ecf0f1;
+  --footer-placeholder-color: #9baab8;
+  --footer-newsletter-bg: #d9d9d9ff;
+  --footer-subscribe-button-bg: #007bff;
+
+  /* Navbar Variables */
+  --navbar-bg: #1E3A8A;
+  --navbar-text-color: #D1E8FF;
+  --navbar-search-bg: #2D4E8A;
+  --navbar-shadow-color: rgba(0, 0, 0, 0.2);
+
+  /* Custom Button Variables */
+  --custom-button-bg: #007bff;
+  --custom-button-text-color: #ffffff;
+  --custom-button-gradient-start: #007bff; /* Start color for gradient */
+  --custom-button-gradient-end: #0056b3;   /* End color for gradient */
+  --custom-button-glow-color: #8aff8a;    /* Color of the glow */
+  --custom-button-text-shadow-color: rgba(0, 0, 0, 0.4); /* Text shadow color */
+
+  /* Custom Text Variable */
+  --custom-text-color: #333;
+
+  /* Fancy Heading Variables */
+  --fancy-heading-gradient-start: #007bff;
+  --fancy-heading-gradient-end: #00c6ff;
+  --fancy-heading-shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Base button styles (can be overridden by custom-button) */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.footer-container {
+  width: 100%;
+  padding: 25px 15px;
+  margin-top: 20px;
+  background-color: var(--footer-primary-color);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.footer-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-top-section {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.footer-middle-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.footer-section {
+  margin-bottom: 15px;
+  text-align: center;
+  width: 100%;
+}
+
+.footer-section-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: var(--footer-text-color);
+}
+
+.footer-text {
+  font-size: 25px;
+  color: var(--footer-text-color);
+}
+
+.footer-subtext {
+  font-size: 15px;
+  margin-top: 2px;
+  color: var(--footer-text-color);
+  opacity: 0.8;
+}
+
+.footer-links-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 5px;
+  gap: 20px;
+}
+
+.footer-link {
+  font-size: 23px;
+  text-decoration: underline;
+  color: var(--footer-text-color);
+}
+
+.newsletter-input-container {
+  background-color: var(--footer-newsletter-bg);
+  border-radius: 5px;
+  padding: 10px 15px;
+  width: 90%;
+  max-width: 750px;
+  margin-bottom: 10px;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.newsletter-placeholder {
+  color: var(--footer-placeholder-color);
+  font-size: 18px;
+}
+
+.subscribe-button {
+  background-color: var(--footer-subscribe-button-bg);
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.subscribe-button-text {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer-social-icons-container {
+  display: flex;
+  margin-top: 10px;
+  justify-content: center;
+  width: 100%;
+  gap: 30px;
+}
+
+.social-icon {
+  text-decoration: none;
+}
+
+.social-icon-text {
+  font-size: 35px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--navbar-bg);
+  padding: 16px;
+  box-shadow: 0 4px 5px var(--navbar-shadow-color);
+  width: 100%;
+}
+
+.navbar-left-container {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  color: var(--navbar-text-color);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.navbar-right-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar-link {
+  color: var(--navbar-text-color);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar-search-container {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-search-input {
+  height: 40px;
+  width: 250px;
+  background-color: var(--navbar-search-bg);
+  color: var(--navbar-text-color);
+  padding: 0 15px;
+  border-radius: 20px;
+  font-size: 16px;
+  border: none;
+}
+
+.navbar-search-input::placeholder {
+  color: #ccc;
+}
+
+.navbar-profile-container {
+  position: relative;
+}
+
+.navbar-profile-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.navbar-profile-icon {
+  font-size: 24px;
+  color: var(--navbar-text-color);
+}
+
+.navbar-dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background-color: var(--navbar-bg);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 3.84px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  min-width: 150px;
+}
+
+.navbar-dropdown-item {
+  display: block;
+  color: var(--navbar-text-color);
+  font-size: 16px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.navbar-dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.custom-text {
+  font-size: 16px;
+  color: var(--custom-text-color);
+}
+
+/* Updated Custom Button Styles */
+.custom-button {
+  background-image: linear-gradient(to right, var(--custom-button-gradient-start), var(--custom-button-gradient-end));
+  padding: 10px 20px; /* Slightly increased padding */
+  border-radius: 8px; /* Slightly more rounded corners */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Subtle initial shadow */
+  transition: all 0.3s ease-in-out; /* Smooth transitions for all changes */
+  position: relative; /* Needed for the glow effect */
+  overflow: hidden; /* Ensures glow stays within bounds */
+}
+
+.custom-button:active {
+  transform: translateY(1px); /* Slight press effect */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.custom-button-text {
+  color: var(--custom-button-text-color);
+  font-size: 18px; /* Slightly larger text */
+  font-weight: bold;
+  letter-spacing: 0.5px; /* Added letter spacing */
+  text-shadow: 1px 1px 2px var(--custom-button-text-shadow-color); /* Subtle text shadow */
+  transition: color 0.3s ease-in-out, transform 0.3s ease-in-out; /* Added transform to transition */
+  position: relative; /* Ensure text is above the glow */
+  z-index: 10; /* Ensure text is above the glow */
+}
+
+/* Glowing effect */
+.custom-button-glow {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 12px; /* Slightly larger border-radius than button for glow */
+  background: transparent;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.custom-button:hover .custom-button-glow {
+  opacity: 1;
+  box-shadow: 0 0 15px var(--custom-button-glow-color),
+              0 0 30px var(--custom-button-glow-color),
+              0 0 45px var(--custom-button-glow-color);
+}
+
+.custom-button:hover {
+  transform: translateY(-2px); /* Lift effect on hover */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+.custom-button:hover .custom-button-text {
+  color: #e0e0e0; /* Slightly lighter text on hover */
+  transform: scale(1.02); /* Slightly scale text on hover */
+}
+
+/* New Fancy Heading Style */
+.fancy-heading {
+  font-size: 3em; /* Larger font size for headings */
+  font-weight: 800; /* Extra bold */
+  letter-spacing: 1px; /* More letter spacing */
+  text-align: center; /* Center the text */
+  background: linear-gradient(to right, var(--fancy-heading-gradient-start), var(--fancy-heading-gradient-end));
+  -webkit-background-clip: text; /* Clip background to text shape */
+  -webkit-text-fill-color: transparent; /* Make text transparent to show background */
+  text-shadow: 2px 2px 4px var(--fancy-heading-shadow-color); /* More pronounced shadow */
+  padding-bottom: 5px; /* Small padding at the bottom */
+  position: relative;
+  display: inline-block; /* Allows padding and shadow to work correctly */
+}
+
+/* Optional: Add a subtle underline effect for fancy heading */
+.fancy-heading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(to right, var(--fancy-heading-gradient-start), var(--fancy-heading-gradient-end));
+  border-radius: 2px;
+  opacity: 0.7;
+}

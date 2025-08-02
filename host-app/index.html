@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host Application</title>
+    <script>
+      
+      if (!window.__GLOBAL_EVENT_BUS__) {
+        console.log("GlobalBus (HTML): Initialized window.__GLOBAL_EVENT_BUS__.");
+        window.__GLOBAL_EVENT_BUS__ = {
+          listeners: {},
+          on: function (eventName, callback) {
+            if (!this.listeners[eventName]) {
+              this.listeners[eventName] = [];
+            }
+            this.listeners[eventName].push(callback);
+            console.log(`GlobalBus (HTML): Listener registered for '${eventName}'.`);
+          },
+          off: function (eventName, callback) {
+            if (this.listeners[eventName]) {
+              this.listeners[eventName] = this.listeners[eventName].filter(
+                (cb) => cb !== callback
+              );
+              console.log(`GlobalBus (HTML): Listener removed for '${eventName}'.`);
+            }
+          },
+          emit: function (eventName, data) {
+            console.log(`GlobalBus (HTML): Emitting event '${eventName}' with data:`, data);
+            if (this.listeners[eventName]) {
+              this.listeners[eventName].forEach((callback) => {
+                try {
+                  callback(data);
+                } catch (error) {
+                  console.error(
+                    `GlobalBus (HTML): Error in listener for '${eventName}':`,
+                    error
+                  );
+                }
+              });
+            }
+          },
+        };
+      } else {
+        console.log("GlobalBus (HTML): __GLOBAL_EVENT_BUS__ already exists.");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
